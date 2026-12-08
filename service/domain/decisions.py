@@ -3,7 +3,7 @@ import json
 
 from ..codec import encode, payload_hash
 from ..errors import ServiceError
-from . import journal, postings, semantics, withdrawals
+from . import completion, journal, postings, semantics, withdrawals
 
 
 def setup(db):
@@ -22,7 +22,15 @@ def setup(db):
 
 
 def live_search(db, data, version=None):
-    prepared = semantics.query(data)
+    completion_requested = completion.wants_completion(data)
+    try:
+        prepared = semantics.query(data)
+    except ValueError:
+        # A truncated shorthand with an illegible mark cannot be parsed as a
+        # complete expression; route it to the completion suggestion entry.
+        if completion_requested:
+            return completion.damaged_search(db, data, version)
+        raise
     current = journal.current(db) if version is None else version
     watermark = withdrawals.sequence(db)
     seen = postings.retrieve(db, current, semantics.terms(prepared))
@@ -33,6 +41,8 @@ def live_search(db, data, version=None):
         reference = semantics.evaluate(full, prepared)
         if reference['outcome'] != result['outcome'] or reference['match_ids'] != result['match_ids']:
             result['outcome'] = 'evidence_withheld'
+    if completion_requested:
+        result['completion'] = completion.completion_for_interpret(db, data, current, watermark)
     return {'version': current, 'incident_sequence': watermark, **result, 'withheld': held}
 
 

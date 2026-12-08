@@ -1,0 +1,126 @@
+{
+  "packet": "canal-west-twelve",
+  "source": "Canal West warehouse ledgers, twelve-book completion sample",
+  "entries": [
+    {
+      "id": "cw-book-01",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1", "g": "144"},
+      "authority": "Canal West ledger 01 folio 12"
+    },
+    {
+      "id": "cw-book-02",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1", "g": "144"},
+      "authority": "Canal West ledger 02 folio 3"
+    },
+    {
+      "id": "cw-book-03",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1", "g": "144"},
+      "authority": "Canal West ledger 03 folio 21"
+    },
+    {
+      "id": "cw-book-04",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 04 folio 8"
+    },
+    {
+      "id": "cw-book-05",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 05 folio 44"
+    },
+    {
+      "id": "cw-book-06",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 06 folio 17"
+    },
+    {
+      "id": "cw-book-07",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 07 folio 9"
+    },
+    {
+      "id": "cw-book-08",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 08 folio 31"
+    },
+    {
+      "id": "cw-book-09",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 09 folio 2"
+    },
+    {
+      "id": "cw-book-10",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 10 folio 52"
+    },
+    {
+      "id": "cw-book-11",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 11 folio 14"
+    },
+    {
+      "id": "cw-book-12",
+      "region": "Canal West",
+      "ledger": "Canal West Houses",
+      "base_unit": "cash",
+      "start_year": 1850,
+      "end_year": 1900,
+      "denominations": {"c": "10", "m": "1"},
+      "authority": "Canal West ledger 12 folio 27"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 """Wire publication, operator review and online evidence retrieval."""
-from . import decisions, journal, postings, semantics, withdrawals
+from . import completion, decisions, journal, postings, semantics, withdrawals
 
 
 def configure(db):
@@ -7,6 +7,7 @@ def configure(db):
     postings.setup(db)
     withdrawals.setup(db)
     decisions.setup(db)
+    completion.setup(db)
 
 
 def publish(db, data):
@@ -38,6 +39,20 @@ ACTIONS = {
     'observation-review-queue': decisions.review_queue,
     'preview-withdrawal-impact': withdrawals.impact,
     'explain-retrieval': postings.explain_retrieval,
+    # 补字建议：上下文相关的残缩记符号补全（canonical entry plus name aliases）
+    'suggest-ledger-completion': completion.suggest,
+    'suggest-notation-completion': completion.suggest,
+    'suggest-mark-completion': completion.suggest,
+    'suggest-symbol-completion': completion.suggest,
+    'suggest-notation-marks': completion.suggest,
+    'complete-ledger-notation': completion.suggest,
+    'interpret-ledger-completion': completion.suggest,
+    'suggest-completion': completion.suggest,
+    'recheck-ledger-completion': completion.recheck,
+    'recheck-completion': completion.recheck,
+    'replay-completion': completion.recheck,
+    'list-completion-cases': completion.list_cases,
+    'list-suggestion-cases': completion.list_cases,
 }
 
 REPLAY_ACTIONS = set()

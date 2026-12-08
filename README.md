@@ -1,6 +1,6 @@
 # yangyang-historical-currency-notation
 
-地方钱庄账簿复币记账符号进入服务后，由历史账册币制缩记释义流程输出按账簿时地定位的币制缩记候选。 业务对象、数据边界和运维流程见[业务说明](DOMAIN.md)。
+地方钱庄账簿复币记账符号进入服务后，由历史账册币制缩记释义流程输出按账簿时地定位的币制缩记候选。 业务对象、数据边界和运维流程见[业务说明](DOMAIN.md)。残缺缩记符号看不清时，`suggest-ledger-completion` 在现有检索入口上给出补字建议：唯一主符号、一个备选与未入选原因，按同账簿高频（档案组）与唯一折算符号（核算组）两类证据择一，候选仅取有效表且硬撤不入，主备同地区同版本，同区 12 张账簿 300 毫秒内返回，并支持建议案重试按原依据回查、失败保留旧版。
 
 ## 本地运行
 
@@ -43,6 +43,8 @@ service/             业务服务包
   snapshot_report.py  备份完整性、摘要与表行数
   domain/           持久化业务状态、约束和计算
     decisions.py       Capture the operator's observed result and safely replay current evidence.
+    completion.py      残缩记补字建议：证据仲裁、主备、未入选原因与建议案回查
+    suggestions.py     completion 模块的别名导出
     journal.py         Prepare evidence packets and append immutable publication events.
     postings.py        Build structured posting keys incrementally from admitted evidence mutations.
     semantics.py       Resolve predecimal accounting expressions within the ledger's own currency rules.

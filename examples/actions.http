@@ -91,3 +91,54 @@ Content-Type: application/json
   "year": 1865,
   "ledger": "Old Quay"
 }
+
+###
+
+# 5. 补字建议：残符号看不清时，按地区/年份/账簿/可见前缀给出唯一主符号、一个备选与未入选原因
+POST {{base}}/v1/actions/suggest-ledger-completion
+Content-Type: application/json
+
+{
+  "region": "River East",
+  "year": 1865,
+  "ledger": "Old Quay",
+  "fragment": ""
+}
+
+###
+
+# 6. 占位符标出看不清的符号；前缀可由 notation 自动提取
+POST {{base}}/v1/actions/suggest-ledger-completion
+Content-Type: application/json
+
+{
+  "case": "completion-demo-01",
+  "notation": "2 c + 1/2 ?",
+  "region": "River East",
+  "year": 1865,
+  "ledger": "Old Quay"
+}
+
+###
+
+# 7. 同一 case 重试：不新增建议，按原依据回查，失败保留旧版
+POST {{base}}/v1/actions/suggest-ledger-completion
+Content-Type: application/json
+
+{
+  "case": "completion-demo-01",
+  "notation": "2 c + 1/2 ?",
+  "region": "River East",
+  "year": 1865,
+  "ledger": "Old Quay"
+}
+
+###
+
+# 8. 显式回查旧建议案
+POST {{base}}/v1/actions/recheck-ledger-completion
+Content-Type: application/json
+
+{
+  "case": "completion-demo-01"
+}

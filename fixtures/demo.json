@@ -255,5 +255,50 @@
       "verdict": "confirmed",
       "ordinal": 1
     }
+  },
+  {
+    "action": "suggest-ledger-completion",
+    "data": {
+      "region": "River East",
+      "year": 1865,
+      "ledger": "Old Quay",
+      "fragment": ""
+    },
+    "expect": {
+      "outcome": "completion_suggested",
+      "version": 3,
+      "primary_mark": "c",
+      "alternative_mark": "g"
+    }
+  },
+  {
+    "action": "suggest-ledger-completion",
+    "data": {
+      "case": "demo-completion-case",
+      "region": "River East",
+      "year": 1865,
+      "ledger": "Old Quay",
+      "notation": "2 c + 1/2 ?"
+    },
+    "expect": {
+      "created": true,
+      "primary_mark": "c",
+      "alternative_mark": "g"
+    }
+  },
+  {
+    "action": "suggest-ledger-completion",
+    "data": {
+      "case": "demo-completion-case",
+      "region": "River East",
+      "year": 1865,
+      "ledger": "Old Quay",
+      "notation": "2 c + 1/2 ?"
+    },
+    "expect": {
+      "created": false,
+      "primary_mark": "c",
+      "alternative_mark": "g"
+    }
   }
 ]
